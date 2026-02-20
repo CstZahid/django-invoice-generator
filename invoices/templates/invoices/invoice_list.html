@@ -1,0 +1,13 @@
+<h2>Invoices</h2>
+
+<a href="{% url 'invoice_create' %}">Create Invoice</a>
+
+<ul>
+    {% for invoice in invoices %}
+        <li>
+            <a href="{% url 'invoice_detail' invoice.pk %}">
+                Invoice #{{ invoice.id }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>

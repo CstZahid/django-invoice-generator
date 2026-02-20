@@ -1,0 +1,21 @@
+<h2>Invoice #{{ invoice.id }}</h2>
+
+<p>Client: {{ invoice.client.name }}</p>
+<p>Date: {{ invoice.date }} - Due: {{ invoice.due_date }}</p>
+
+<h3>Items</h3>
+<ul>
+    {% for item in invoice.items.all %}
+        <li>
+            {{ item.product.name }} -
+            {{ item.quantity }} x {{ item.price }} =
+            {{ item.total }}
+        </li>
+    {% empty %}
+        <li>No items found</li>
+    {% endfor %}
+</ul>
+
+<h3>Subtotal: {{ invoice.subtotal|floatformat:2 }}</h3>
+<h3>Tax: {{ invoice.tax|floatformat:2 }}</h3>
+<h3>Total: {{ invoice.total|floatformat:2 }}</h3>
