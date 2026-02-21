@@ -1,18 +1,40 @@
-<h2>Create Invoice</h2>
+{% load static %}
 <form method="post">
     {% csrf_token %}
+
     {{ form.as_p }}
-  
-    <h3>Items</h3>
+
+    <h3>Products</h3>
+
     {{ formset.management_form }}
 
-    {% for form in formset %}
+    <table id="item-table">
+        {% for form in formset %}
+        <tr class="item-form">
+            <td>{{ form.product }}</td>
+            <td>{{ form.quantity }}</td>
+            <td>{{ form.price }}</td>
+            <td class="line-total">0</td>
+            <td>
+                {% if form.instance.pk %}
+                    {{ form.DELETE }} Delete
 
-    <div>
-        {{ form.as_p}}
-    </div>
+                {% endif %}
+                <button type="button" class="remove-btn">Remove</button>
+            </td>
+        </tr>
 
-    {% endfor %}
+        {% endfor %}
 
-    <button type ="submit">Save</button>
+    </table>
+
+    <button type="button" id="add-item">Add Product</button>
+
+    <h3>Grand Total: <span id="grand-total">0</span></h3>
+
+    <button type="submit">Save Invoice</button>
 </form>
+
+  
+
+<script src="{% static 'invoices/js/invoice.js' %}"></script>

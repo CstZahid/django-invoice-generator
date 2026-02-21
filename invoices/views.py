@@ -1,4 +1,4 @@
-from django.shortcuts import render
+
 
 
 # Create your views here.
@@ -15,6 +15,31 @@ InvoiceItemFormset = inlineformset_factory(
     extra=1,
     can_delete=True
 )
+def invoice_create(request):
+    if request.method == 'POST':
+        form = InvoiceForm(request.POST)
+        formset = InvoiceItemFormset(request.POST)
+
+        
+        if form.is_valid() and formset.is_valid():
+
+            invoice = form.save(commit=False)
+            invoice.user = request.user
+            invoice.save()
+
+            formset.instance = invoice
+            formset.save()
+
+            return redirect('invoice_detail', pk=invoice.pk)
+    else:
+        form = InvoiceForm()
+        formset = InvoiceItemFormset()
+
+    return render(request, 'invoices/invoice_form.html', {
+        'form': form, 
+        'formset': formset
+        })
+
 
 def invoice_list(request):
     invoices = Invoice.objects.all()
@@ -25,43 +50,7 @@ def invoice_detail(request, pk):
     invoice = get_object_or_404(Invoice, pk=pk)
     return render(request, 'invoices/invoice_detail.html', {'invoice': invoice})
 
-
-def invoice_create(request):
-    form = InvoiceForm(request.POST or None)
-    formset = InvoiceItemFormset(request.POST or None)
-
-    if request.method == 'POST':
-        if form.is_valid() and formset.is_valid():
-            invoice = form.save()
-            formset.instance = invoice
-            formset.save()
-            return redirect('invoice_detail', pk=invoice.pk)
-
-    return render(request, 'invoices/invoice_form.html', {
-        'form': form,
-        'formset': formset
-    })
     
-
-
-
-
-
-def invoice_create(request):
-    form = InvoiceForm(request.POST or None)
-    formset = InvoiceItemFormset(request.POST or None)
-
-
-    if request.method == 'POST':
-        if form.is_valid() and formset.is_valid():
-            invoice = form.save(commit=False)
-            invoice.user = request.user
-            invoice.save()
-            formset.instance = invoice
-            formset.save()
-            return redirect('invoice_detail', pk=invoice.pk)
-        
-    return render(request, 'invoices/invoice_form.html', {'form': form, 'formset': formset})
 
 
 

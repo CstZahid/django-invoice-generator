@@ -19,3 +19,10 @@
 <h3>Subtotal: {{ invoice.subtotal|floatformat:2 }}</h3>
 <h3>Tax: {{ invoice.tax|floatformat:2 }}</h3>
 <h3>Total: {{ invoice.total|floatformat:2 }}</h3>
+
+<hr>
+<div style="margin-top: 20px;">
+    <a href="{% url 'invoice_create' %}" class="btn btn-primary">Create Another Invoice</a>
+    <a href="{% url 'invoice_list' %}" class="btn btn-secondary">Back to Home</a>
+
+</div>
